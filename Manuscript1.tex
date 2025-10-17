@@ -1,0 +1,200 @@
+% interactcsesample.tex
+% v1.05 - August 2017
+
+\documentclass[ ]{supportfile}
+
+
+\usepackage{epstopdf}% To incorporate .eps illustrations using PDFLaTeX, etc.
+\usepackage[caption=false]{subfig}% Support for small, `sub' figures and tables
+%\usepackage[nolists,tablesfirst]{endfloat}% To `separate' figures and tables from text if required
+
+%\usepackage[doublespacing]{setspace}% To produce a `double spaced' document if required
+%\setlength\parindent{24pt}% To increase paragraph indentation when line spacing is doubled
+%\setlength\bibindent{2em}% To increase hanging indent in bibliography when line spacing is doubled
+%\usepackage{bbm}                                                          % added by Edward
+%\usepackage[round,sort,comma]{natbib}       
+
+\usepackage{natbib}     % Citation support using natbib.sty
+\bibpunct[, ]{(}{)}{;}{a}{}{,}   % Citation support using natbib.sty
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}% Bibliography support using natbib.sty
+
+\theoremstyle{plain}% Theorem-like structures provided by amsthm.sty
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\renewcommand{\baselinestretch}{1.2}
+\newcommand{\bol}[1]{\mbox{\boldmath$#1$}}
+\newcommand{\bmu}{\bol{\mu}}
+\newcommand{\btheta}{\bol{\theta}}
+\newcommand{\bxi}{\bol{\xi}}
+\newcommand{\bEta}{\bol{\eta}}
+\newcommand{\bphi}{\bol{\phi}}
+\newcommand{\btau}{\bol{\tau}}
+\newcommand{\bnu}{\bol{\nu}}
+\newcommand{\balpha}{\bol{\alpha}}
+
+
+\newcommand{\E}{{\rm E}}
+\newcommand{\var}{{\rm Var}}
+\newcommand{\prb}{\bf \mathsf{P}}
+\newcommand{\cov}{\rm Cov }
+\newcommand{\For}{\bf \mathcal{F}}
+\newcommand{\R}{{\mathbb R}}
+
+\newcommand{\bSigma}{\mathbf{\Sigma}}
+\newcommand{\bW}{\mathbf{W}}
+\newcommand{\bL}{\mathbf{L}}
+\newcommand{\bLambda}{\mathbf{\Lambda}}
+\newcommand{\bQ}{\mathbf{Q}}
+\newcommand{\bX}{\mathbf{X}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bZ}{\mathbf{Z}}
+\newcommand{\bY}{\mathbf{Y}}
+
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bB}{\mathbf{B}}
+\newcommand{\bb}{\mathbf{b}}
+\newcommand{\bC}{\mathbf{C}}
+\newcommand{\bK}{\mathbf{K}}
+
+
+\newcommand{\del}[1]{\color{red} \sout{#1}}
+
+\newcommand{\colr}[1]{{\color{red} {#1}}}
+\newcommand{\colb}[1]{{\color{blue} {#1}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newtheorem{notation}{Notation}
+
+\begin{document}
+
+\articletype{ARTICLE TEMPLATE}
+
+\title{ Statistical and ML techniques project}
+
+\author{
+\name{Edward Kanuti Ngailo\textsuperscript{1,2}\thanks{CONTACT Edward Kanuti Ngailo. Email: edward.ngailo@udsm.ac.tz} and Frank Miller\textsuperscript{2}}
+\affil{\textsuperscript{1}Department of Physics, Mathematics and Informatics, University of Dar es Salaam,  \\ Dar es Salaam, Tanzania}
+\affil{\textsuperscript{2}Department of Computer and Information Science, The Division of Statistics and Machine Learning, Link{\"o}ping University, Link{\"o}ping, Sweden}
+}
+%\author{
+%\name{Edward Kanuti Ngailo\textsuperscript{a}\thanks{CONTACT Edward Kanuti Ngailo. Email: edward.ngailo@duce.ac.tz} and Furaha Chuma\textsuperscript{a}}
+
+%%\affil{\textsuperscript{a}Department of Physics, Mathematics and Informatics, University of Dar es Salaam,  \\ Dar es Salaam, Tanzania}
+%%}
+%%\thanks{CONTACT Email:  edward.ngailo@udsm.ac.tz}
+\maketitle
+
+\begin{abstract}
+
+\end{abstract}
+
+\begin{keywords}
+
+\end{keywords}
+
+
+\section{Introduction}\label{intro}
+
+\section{Methods}\label{sec2}
+
+We define a two-level hierarchical structure where children (level-1 units) are nested within households (level-2 units). The integrated model is specified for the log-odds of a multinomial outcome. For illustration, we present the model for the log-odds of ``Dropped Out'' versus ``Enrolled''.
+
+\subsection{Model Decomposition}
+
+\subsubsection*{Within-Household (Level-1) Model}
+
+The within-household model captures variation among children within the same household $j$:
+
+\begin{equation}
+\eta_{ij}^{D} = \beta_{0j} + \beta_{1j} \left(\text{AcademicSkill}_{ij} - \overline{\text{AcademicSkill}}_j\right) + \beta_2 \left(\text{school\_dist}_{ij} - \overline{\text{school\_dist}}_j\right) + e_{ij}
+\end{equation}
+
+\noindent where:
+\begin{itemize}
+    \item $\eta_{ij}^{D}$ is the log-odds of dropping out (vs. being enrolled) for child $i$ in household $j$.
+    \item $\beta_{0j}$ is the household-specific intercept.
+    \item $\beta_{1j}$ is the household-specific slope for academic skill.
+    \item $\left(\text{AcademicSkill}_{ij} - \overline{\text{AcademicSkill}}_j\right)$ is the group-mean centered academic skill.
+    \item $\beta_2$ is the fixed effect of school distance.
+    \item $e_{ij}$ is the child-level residual, with $e_{ij} \sim \mathcal{N}(0, \sigma_e^2)$.
+\end{itemize}
+
+\subsubsection*{Between-Household (Level-2) Model}
+
+The between-household model explains variation in the level-1 coefficients across households:
+
+\begin{align}
+\beta_{0j} &= \gamma_{00} + \gamma_{01} \text{Wealth}_j + \gamma_{02} \overline{\text{AcademicSkill}}_j + u_{0j} \label{eq:beta0j} \\
+\beta_{1j} &= \gamma_{10} + \gamma_{11} \text{Wealth}_j + u_{1j} \label{eq:beta1j}
+\end{align}
+
+\noindent where:
+\begin{itemize}
+    \item $\gamma_{00}$ is the grand intercept.
+    \item $\gamma_{01}$ is the effect of household wealth on the intercept.
+    \item $\gamma_{02}$ is the effect of household-average academic skill on the intercept.
+    \item $\gamma_{10}$ is the average within-household slope of academic skill.
+    \item $\gamma_{11}$ is the cross-level interaction effect of wealth on the academic skill slope.
+    \item $u_{0j}$ and $u_{1j}$ are random effects for the intercept and slope, respectively, assumed to follow a multivariate normal distribution:
+    \begin{equation}
+    \begin{bmatrix} u_{0j} \\ u_{1j} \end{bmatrix} \sim \mathcal{N} \left( \begin{bmatrix} 0 \\ 0 \end{bmatrix}, \begin{bmatrix} \tau_{00} & \tau_{01} \\ \tau_{01} & \tau_{11} \end{bmatrix} \right)
+    \end{equation}
+\end{itemize}
+
+\subsubsection*{Combined Mixed-Effects Model}
+
+Substituting Equations~\ref{eq:beta0j} and~\ref{eq:beta1j} into the level-1 model yields the combined equation:
+
+\begin{align*}
+\eta_{ij}^{D} = &\ \gamma_{00} + \gamma_{01} \text{Wealth}_j + \gamma_{02} \overline{\text{AcademicSkill}}_j \\
+& + \gamma_{10} \left(\text{AcademicSkill}_{ij} - \overline{\text{AcademicSkill}}_j\right) + \gamma_{11} \text{Wealth}_j \left(\text{AcademicSkill}_{ij} - \overline{\text{AcademicSkill}}_j\right) \\
+& + \beta_2 \left(\text{school\_dist}_{ij} - \overline{\text{school\_dist}}_j\right) \\
+& + u_{0j} + u_{1j} \left(\text{AcademicSkill}_{ij} - \overline{\text{AcademicSkill}}_j\right) + e_{ij}
+\end{align*}
+
+\noindent This equation partitions the effects into:
+\begin{itemize}
+    \item \textbf{Fixed effects:} The $\gamma$ and $\beta_2$ coefficients.
+    \item \textbf{Random effects:} The $u_{0j}$, $u_{1j}$, and $e_{ij}$ terms.
+\end{itemize}
+
+The model separates within-household effects (e.g., $\gamma_{10}$) from between-household effects (e.g., $\gamma_{02}$) and includes a cross-level interaction ($\gamma_{11}$) to test how household wealth moderates the within-household effect of academic skill.
+\section{Results}\label{sec3}
+
+\section{Discussion}\label{sec4}
+
+\section{Conclusion}\label{sec5}
+
+\begin{thebibliography}{}
+
+%\bibitem[Cannistr{\`a} et~al(2022)]{CANNISTRA2022EARLY}
+% Cannistr{\`a}, M., C. Masci., F. Ieva., T. Agasisti., and A. M. Paganoni. 2022. 
+%\newblock Early-predicting dropout of university students: an application of innovative multilevel machine learning and statistical techniques.
+%\newblock{\em Studies in Higher Education}, 47(9):1935--1956. doi.org/10.1080/03075079.2021.2018415
+
+
+%
+%\bibitem[Anderson (2003)]{anderson2003introduction} 
+% Anderson, T. W. 2003. 
+%\newblock{\em {An Introduction to Multivariate Statistical Analysis}}.
+%\newblock John Wiley \& Sons, New York.
+%
+%\bibitem[Arnold \& Dean(2007)]{JRO2007} 
+%Arnold, J. R., and W. Dean. 2007. 
+%\newblock{\em {Applied Multivariate Statistical Analysis}}.
+%\newblock  Prentice Hall Upper Saddle River, New Jersey.
+
+\end{thebibliography}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{document}
