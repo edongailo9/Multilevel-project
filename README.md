@@ -1,3 +1,3 @@
 # Hybrid statistical and ML models
 This study examines the role of hierarchical data structures in machine learning‑based prediction of student dropout. A hybrid framework that integrates multilevel modeling with gradient boosting (GMELightGBM) is developed to account for household‑level clustering while retaining the flexibility of modern machine learning methods.
-The empirical results, based on a nationally representative dataset of 146,471 children nested within 50,768 households, show that incorporating multilevel structure improves model fit. R codes have been prepared for both: simulation part and data analysis part.
+The empirical results, based on a nationally representative dataset of 146,471 children nested within 50,768 households, show that incorporating multilevel structure improves model fit. R codes have been prepared for both: simulation part and real data analysis part.
